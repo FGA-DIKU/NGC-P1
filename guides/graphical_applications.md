@@ -25,4 +25,10 @@ ml load rstudio/1.4.1106
 rstudio
 ```
 
+#### VSCode
+For VSCode replace all commands related to R/rstudio with:
+```
+ml load vscode/1.61.2
+code
+```
 
