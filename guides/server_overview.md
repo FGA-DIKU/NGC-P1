@@ -31,7 +31,7 @@ Usage: HPC workloads of up to 7 days.
 ```
 /projects/users/data/
 ├── UCPH/
-|   ├── CoBra/
+|   ├── CoBra/ (empty)
 |   ├── DeepFetal/
 |   |   ├── ultrasound/
 |   |   ├── projects/
@@ -61,11 +61,15 @@ Usage: HPC workloads of up to 7 days.
 |   |   ├── SP/
 |   |   ├── ultrasound/
 |   ├── FOMO25/
+|   ├── FOMO26/
 |   ├── MartinSillesen/
 |   |   ├── archived_projects/
 |   |   ├── data/methylation
 |   ├── PHAIR/
 |   |   ├── adr/
 |   |   ├── dhr/
-|   |   ├── phair_backup/
+|   |   ├── PHAIRv2/
+|   ├── RECUR-AI/
+|   |   ├── data/
+|   |   ├── projects/
 ```
