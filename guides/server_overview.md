@@ -1,33 +1,21 @@
+# Nodes and data
 
-# Node overview:
+## Nodes
 
-## Login Node
-Access: ```ssh login```
-Usage: use to install your environment and queue jobs (see [GPU Jobs](./templates/GPUJob.sh)). DO NOT run anything heavy on this node. It is made of paper.
+| Node | How to get there | Use it for |
+|---|---|---|
+| `login` | `ssh login`, from the VDI | Installing environments and submitting jobs. **Nothing heavy**: it is made of paper. |
+| `worker01` | `ssh worker01`, from `login` | Debugging, testing and short jobs. Shared, no queue, no rules. |
+| Compute nodes (6) | Only through the queue, see [Running jobs](./jobs.md) | Real work, up to 7 days per job. |
 
-## Interactive Node:
-We have 1 interactive node with SSH access.
+Each compute node has 2 H100 GPUs (80 GB), ~750 GB RAM and 64 CPU cores.
 
-Access: ```ssh worker01```
-Usage: Debugging, faster jobs, testing. Anything goes. No rules. 
+## Data
 
-## Interactive Jobs:
-Interactive Jobs are regular jobs that go through the queue to the compute nodes WITH shell access.
-CPU Access: ```qsub -I -l nodes=1:ppn=5 -l walltime=00:15:00```
-GPU Access: ```qsub -I -l nodes=1:gpus=1:ppn=5 -l walltime=00:15:00```
+Your home folder is `/users/people/USERNAME`. Project data is in the two places below.
 
-Exit: ctrl+d
+### Fast storage
 
-## Compute Nodes:
-We have 6 compute nodes only accessible through the scheduler. Each node has 2 H100 GPUs with 80GB VRAM, ~750GB RAM and 64 CPU Cores.
-
-Access: Through the [Moab-TORQUE](https://docs.adaptivecomputing.com/mwm/7-0/Content/pbsintegration.html) scheduler (see [GPU Jobs](./templates/GPUJob.sh)).
-Usage: HPC workloads of up to 7 days.
-
-
-# Data overview
-
-## Fast Storage
 ```
 /projects/users/data/
 ├── UCPH/
@@ -44,7 +32,8 @@ Usage: HPC workloads of up to 7 days.
 |   |   ├── projects/
 ```
 
-## Slow Storage
+### Slow storage (archive)
+
 ```
 /storage/archive
 ├── UCPH/
