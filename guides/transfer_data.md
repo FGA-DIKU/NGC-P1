@@ -1,43 +1,39 @@
-Transferring data into NGC can happen in 1 of 3 ways:
-1. Pip install for python packages. See the [environments guide](./guides/environments.md)
-2. Git repository cloning/pulling using the Git Mirror Manager. See the [git repos guide](./guides/git_repos.md)
-3. SFTP. See below.
+# Transferring data
 
-The SFTP server acts as a link between the outside and NGC and is by default disabled for everyone. The link is bidirectional `outside <--> SFTP <--> NGC` so you can both import and export if allowed.
+| To bring in or take out | Use |
+|---|---|
+| Python packages | pip or conda: [Environments](./environments.md) |
+| Code from GitHub | The Git mirror: [Git repositories](./git_repos.md) |
+| Anything else | SFTP, after approval (below) |
 
-If you need to move something in or out of NGC and you cannot use method 1 or 2, reach out to a server admin. In your message include what you have to move and any relevant documentation stating that the transfer is legal. For moving sensitive data into NGC a data processing agreement (or similar) is required. For moving sensitive data out of NGC approval from data-specific PI is required.
+## Get approval
 
-Once your data move request is approved an SFTP account will be created for you or your existing account will be re-enabled and you will be given exclusive access to one of three directories in the SFTP server. Note that this means two things: 1. it's a completely separate account and 2. if none of the three directories are available your move has to wait. The directory structure inside the SFTP looks like this:
-```
-/data/upload
-/data/upload2
-/data/upload3
-```
+SFTP is off for everyone by default. Write to a server admin with:
 
-### Once you've been allocated a directory: 
+- what you want to move, and in which direction
+- documents showing that the move is legal
 
-Always first navigate to the *local* directory you want to either upload from or download to, and _then_ log in to the SFTP.
+Moving sensitive data **into** NGC needs a data processing agreement or similar. Moving sensitive data **out of** NGC needs approval from the PI responsible for that data.
 
-To log in to the SFTP *from the outside* use the following command _AFTER PUTTING IN YOUR NEW USERNAME AND REMOVING THE <>_ :
-```
-sftp -oHostKeyAlgorithms=+ssh-rsa -P 6433 <YOUR_SFTP_USERNAME_HERE>@sftp.spc.ngc.dk
-```
-To log in to the SFTP *from the inside* use the following command _AFTER PUTTING IN YOUR NEW USERNAME AND REMOVING THE <>_ :
-```
-sftp <YOUR_SFTP_USERNAME_HERE>@cld076-0004.cld076.vmc
-```
+Once approved, you get an SFTP account (a separate account with its own password) and one of three folders: `/data/upload`, `/data/upload2` or `/data/upload3`. If all three are in use, you have to wait.
 
-To upload data to the SFTP go to your allocated upload directory and use `put` (assuming you logged into the SFTP from the directory where `my_great_checkpoint.ckpt` is stored):
+## Log in
+
+First `cd` to the local folder you want to upload from or download to. Then log in:
+
 ```
-cd /data/upload2
-put my_great_checkpoint.ckpt
+# from outside NGC
+sftp -oHostKeyAlgorithms=+ssh-rsa -P 6433 SFTP_USERNAME@sftp.spc.ngc.dk
+# from inside NGC
+sftp SFTP_USERNAME@cld076-0004.cld076.vmc
 ```
 
-To download data from the SFTP go to your allocated upload directory and use `get` :
+## Upload and download
+
 ```
-cd /data/upload2
-get my_great_checkpoint.ckpt
+cd /data/upload2          # your folder
+put my_checkpoint.ckpt    # upload from your local folder
+get my_checkpoint.ckpt    # download to your local folder
 ```
 
-### SFTP tips
-Use the l prefix to usual commands such as pwd or cd to e.g. navigate in the local system _from the sftp_. E.g. to check files in the current _local_ directory use `lls`, or to check which _local_ directory you are currently in use `lpwd` and to nagivate elsewhere use `lcd`.
+Put `l` in front of a command to run it on your local side instead: `lls`, `lpwd`, `lcd`.

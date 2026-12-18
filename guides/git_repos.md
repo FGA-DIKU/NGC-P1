@@ -1,11 +1,25 @@
-To download git repos navigate to https://cld076-0006.cld076.vmc
+# Git repositories
 
-1. Copy the GitHub HTTPS URL including ".git" into the Repository URL box, e.g. "https://github.com/Sllambias/asparagus.git"
-2. Click "Add Mirror" - it should say "Repository updated successfully" in the top of the page. If it doesn't try to delete an entry from the list to make sure there's space to show your Repository.
-3. Copy the URL from the "Local Repository"
-4. Git clone the repository USING THE LOCAL URL in your terminal, e.g. "git clone https://cld076-0006.cld076.vmc/git/github.com/Sllambias/asparagus.git"
+GitHub repositories come in through the Git mirror at https://cld076-0006.cld076.vmc. Open it in the browser inside the VDI.
 
-To update/pull changes repeat 1-2 and then do "git pull" inside the repository.
+## Clone a repository
 
-Private repos (use a scope-limited token here): https://<GITHUB_USERNAME>:<PERSONAL_ACCESS_TOKEN>@github.com/<GITHUT_USERNAME>/<REPO>.git
-(without <> and with relevant information instead of capitalized stuff)
+1. In **Repository URL**, paste the repository's GitHub HTTPS URL, ending in `.git`. For example `https://github.com/Sllambias/asparagus.git`.
+2. Click **Add Mirror**. The top of the page should say "Repository updated successfully". If your repository doesn't show up in the list, delete an entry to make room.
+3. Copy the **Local Repository** URL.
+4. Clone **that** URL on the cluster:
+   ```
+   git clone https://cld076-0006.cld076.vmc/git/github.com/Sllambias/asparagus.git
+   ```
+
+## Pull new changes
+
+Repeat steps 1 and 2, then run `git pull` in the repository.
+
+## Private repositories
+
+Make a GitHub personal access token with as little access as possible, and use this URL in step 1:
+
+```
+https://GITHUB_USERNAME:TOKEN@github.com/OWNER/REPO.git
+```

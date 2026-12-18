@@ -1,49 +1,75 @@
-# Resources:
-- [Environments and PIP](./guides/environments.md)
-- [Git repositories](./guides/git_repos.md)
-- [GPU Job template](./templates/GPUJob.sh)
-- [Handy links](./links.md)
-- [Server overview](./guides/server_overview.md)
-- [Transferring data and SFTP](./guides/transfer_data.md)
-- [MPI](./guides/MPI-on-CLD076.docx)
+# NGC-P1
 
-# Onboarding Process
-To get into the compute environment you need two accounts a "VDI account" and an "HPC account" because to access the compute environment you log into a VDI from your local computer and then from the VDI you can ssh to the compute environment i.e. `LOCAL ---> VDI ---> HPC`. 
+How to use the NGC-P1 compute cluster (CLD076): getting access, setting up, running jobs and moving data.
 
-(1) To get the VDI account you must send a *signed* user creation form to support@ngc.dk. To get the form and the signature contact Sebastian Llambias at snl@di.ku.dk. 
-This process usually takes 1-2 weeks and will get you set up on NGC's Omnissa Horizon Client. Once this step is done you will be able to access a Linux and a Windows VDI.
+**Clinician, or new to the command line?** Start with [Easy mode](./EASY_MODE.md).
 
-(2) *After* (1) is done you must contact me (Sebastian) again and include your VDI username so I can set up a corresponding account for you on the HPC. You will get a temporary password which you need to change here: https://cld076-0000.cld076.vmc/ipa/ui (access this link from the browser _inside the VDI_). Once your password is changed you can access the HPC using `ssh login` (from the terminal _inside the VDI_) and I will give your HPC user the necessary permissions so you can access the needed data.
+## How it fits together
 
-# Getting started on the HPC
+You can't reach the cluster straight from your own computer. You first log in to a virtual desktop (VDI) inside NGC, then open a terminal there.
 
-For an overview of where data is stored see the [Data overview](./guides/server_overview.md#Data-overview).
-For an overview of the available compute resources see the [Node overview](./guides/server_overview.md#Node-overview).
+```
+Your computer
+   │  Omnissa Horizon Client
+   ▼
+VDI (Linux virtual desktop)            open a terminal here
+   │  ssh login
+   ▼
+login node                             install environments, submit jobs (nothing heavy)
+   ├── ssh worker01 ──▶ worker01        test and debug, no queue
+   └── qsub job.sh ───▶ compute nodes   GPU jobs, up to 7 days
+```
 
-1. Set up environment: [Environments and PIP](./guides/environments.md)
-2. Set up GIT repos: [Git repositories](./guides/git_repos.md)
-3. Set up the file explorer: [File Explorer](./guides/file_explorer.md)
-4. Test code on Worker01: [Node overview](./guides/server_overview.md#Node-overview).
-5. Write job script: [GPU Job template](./templates/GPUJob.sh)
-6. Start job using `qsub MYJOBSCRIPT.sh`
-7. Monitor job progress and see the general queue using `showq`. Use `qstat -f JOBID` or `tracejob JOBID` for additional details
+Details: [Nodes and data](./guides/server_overview.md).
 
-# FAQ:
+## New user checklist
 
-### Graphical interfaces and notebooks
+1. Get your accounts: [Access and passwords](./guides/access.md)
+2. Set up a Python environment: [Environments](./guides/environments.md)
+3. Get your code onto the cluster: [Git repositories](./guides/git_repos.md)
+4. Test your code on `worker01`: [Nodes and data](./guides/server_overview.md)
+5. Submit a job: [Running jobs](./guides/jobs.md)
 
-To use R or other applications requiring graphical interfaces see the [graphical applications](./guides/graphical_applications.md) guide.
-To use Jupyter notebooks see the [jupyter notebook](./jupyter_notebook.md) guide.
+## Guides
 
-### Passwords
+| I want to… | Guide |
+|---|---|
+| Get an account or reset a password | [Access and passwords](./guides/access.md) |
+| Know which node to use, or where the data is | [Nodes and data](./guides/server_overview.md) |
+| Install Python packages | [Environments](./guides/environments.md) |
+| Clone or update a Git repository | [Git repositories](./guides/git_repos.md) |
+| Run a job, on a GPU or interactively | [Running jobs](./guides/jobs.md) |
+| Use RStudio, VS Code or a file browser | [Graphical applications](./guides/graphical_applications.md) |
+| Use Jupyter notebooks | [Jupyter](./guides/jupyter_notebook.md) |
+| Follow training in TensorBoard | [TensorBoard](./guides/tensorboard.md) |
+| Move files in or out of NGC | [Transferring data](./guides/transfer_data.md) |
+| Look at DICOM files | [show_dicoms.py](./src/show_dicoms.py) |
+| Run one job across several nodes (advanced) | [MPI on CLD076](./guides/MPI%20on%20CLD076.docx) (Word file) |
 
-Remember that you have up to 3 passwords for NGC: (1) Your VDI password for Omnissa, (2) Your HPC password for the compute environment, and (3) Your SFTP password. They are all independent and will be reset at different intervals, so treat them as completely separate.
+## Cheat sheet
 
-To reset your HPC password go to the [IPA URL](./links.md)
-To reset your SFTP password go to the [SFTP URL](./links.md)
+| Command | What it does |
+|---|---|
+| `ssh login` | Go to the login node (from the VDI) |
+| `ssh worker01` | Go to the interactive node (from `login`) |
+| `module avail` / `ml load NAME/VERSION` | List / load software |
+| `qsub job.sh` | Submit a job |
+| `qsub -I -l nodes=1:gpus=1:ppn=5 -l walltime=00:15:00` | Get a shell on a GPU node |
+| `showq` | Show the queue |
+| `qstat -f JOBID` / `tracejob JOBID` | Details of one job |
+| `qdel JOBID` | Cancel a job |
 
-# Advanced
+## Internal web pages
 
-### MPI 
+Open these in the browser **inside the VDI**.
 
-See the [MPI Guide](./guides/MPI-on-CLD076.docx) but beware that it is complex to run jobs across multiple nodes.
+| Page | Address |
+|---|---|
+| Git mirror | https://cld076-0006.cld076.vmc |
+| Change your HPC password (IPA) | https://cld076-0000.cld076.vmc/ipa/ui |
+| Change your SFTP password | https://sftp.cld076.vmc |
+| Console | https://console.cld076.vmc |
+
+## Help
+
+Ask Sebastian Llambias (snl@di.ku.dk).
