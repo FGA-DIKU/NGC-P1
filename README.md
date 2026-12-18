@@ -4,6 +4,8 @@ How to use the NGC-P1 compute cluster (CLD076): getting access, setting up, runn
 
 **Clinician, or new to the command line?** Start with [Easy mode](./EASY_MODE.md).
 
+This repository is also on the cluster, at `/storage/archive/software/NGC-P1`.
+
 ## How it fits together
 
 You can't reach the cluster straight from your own computer. You first log in to a virtual desktop (VDI) inside NGC, then open a terminal there.

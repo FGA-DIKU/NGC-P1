@@ -30,9 +30,8 @@ To paste into the terminal, use **Ctrl+Shift+V**. Plain Ctrl+V doesn't work ther
 
 Skip this if you only use R. On the login node, run:
 
-<!-- TODO: replace /TODO with the shared folder the script is copied to -->
 ```
-bash /TODO/setup_starter_env.sh
+bash /storage/archive/software/NGC-P1/scripts/setup_starter_env.sh
 ```
 
 It takes a few minutes and ends with "Done". You now have a Python environment called `starter`, with pandas, matplotlib, scikit-learn, Jupyter and other common packages.

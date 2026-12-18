@@ -4,7 +4,7 @@ Jobs reach the compute nodes through the scheduler (Moab/TORQUE, which uses PBS 
 
 ## Batch jobs
 
-1. Copy the template [GPUJob.sh](../templates/GPUJob.sh) and edit the lines its comments point to.
+1. Copy the template [GPUJob.sh](../templates/GPUJob.sh), `cp /storage/archive/software/NGC-P1/templates/GPUJob.sh .`, and edit the lines its comments point to.
 2. Submit it: `qsub GPUJob.sh`
 3. Follow it with the commands below.
 

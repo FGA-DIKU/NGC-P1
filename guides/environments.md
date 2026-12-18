@@ -6,9 +6,8 @@ Set up environments on the login node (`ssh login`).
 
 The quickest start. This script makes a conda environment called `starter`, with pandas, polars, matplotlib, scikit-learn, pydicom, Jupyter and other common packages ([full list](../scripts/setup_starter_env.sh)):
 
-<!-- TODO: replace /TODO with the shared folder the script is copied to -->
 ```
-bash /TODO/setup_starter_env.sh
+bash /storage/archive/software/NGC-P1/scripts/setup_starter_env.sh
 ```
 
 Then, in every new terminal or job:
