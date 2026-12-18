@@ -17,7 +17,10 @@ set -e
 ENV_NAME="${1:-starter}"
 PYTHON_VERSION="3.11"
 CONDA_MODULE="miniconda3/4.12.0"
-LOGIN_HOST="cld076-0001"
+LOGIN_HOSTS=(
+    cld076-0001
+    CLD076-0001
+)
 NGC_CHANNEL="https://nexus.mgmt.cld/repository/ngc-cloud-conda/main"
 NGC_CERTIFICATE="/etc/pki/ca-trust/source/anchors/ngc-ca-cld.pem"
 PACKAGES=(
@@ -42,7 +45,16 @@ stop() {
     exit 1
 }
 
-if [[ "$(hostname)" != "$LOGIN_HOST"* ]]; then
+on_login_node() {
+    for host in "${LOGIN_HOSTS[@]}"; do
+        if [[ "$(hostname)" == "$host"* ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+if ! on_login_node; then
     stop "Run this on the login node. Type 'ssh login', then run the script again."
 fi
 if [ ! -f "$NGC_CERTIFICATE" ]; then
